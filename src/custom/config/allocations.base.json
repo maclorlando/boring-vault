@@ -1,0 +1,12 @@
+{
+    "quoteAsset": "USDC",
+    "targetsBps": { "USDC": 3000, "cbBTC": 4000, "wstETH": 3000 },
+    "rebalanceThresholdBps": 1000,
+    "maxSlippageBps": 50,
+    "minTradeUSDC": "1000000000",
+    "oracleStalenessThreshold": 3600,
+    "platformFeeBps": 150,
+    "performanceFeeBps": 1000,
+    "assetCapsUSDC": { "cbBTC": "200000000", "wstETH": "300000000" }
+  }
+  

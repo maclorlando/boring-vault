@@ -1,0 +1,11 @@
+{
+    "feeds": {
+      "USDC/USD": "0xfcF82bFa2485253263969167583Ea4de09e9993b",
+      "WETH/USD": "0x71041dddad3595F9Ced3DcCFBe3D1F4b0a16Bb70",
+      "cbBTC/USD": "0x64c911996D3c6aC71f9b455B1E8E7266BcbD848F",
+      "wstETH/USD": "0x56038D3998C42db18ba3B821bD1EbaB9B678e657"
+    },
+    "staleAfter": 3600,
+    "maxDeviationBps": 300
+  }
+  
