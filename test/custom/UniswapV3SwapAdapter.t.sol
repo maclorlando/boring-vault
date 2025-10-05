@@ -3,12 +3,12 @@ pragma solidity ^0.8.21;
 
 import "forge-std/Test.sol";
 import "../../src/custom/contracts/adapters/UniswapV3SwapAdapter.sol";
-import "../../src/custom/contracts/decoders/DecoderAndSanitizer_UniswapV3.sol";
+import "../../src/custom/contracts/decoders/AutoRebalancingVaultDecoderAndSanitizer.sol";
 import "../../src/custom/contracts/interfaces/IUniswapV3Router.sol";
 
 contract UniswapV3SwapAdapterTest is Test {
     UniswapV3SwapAdapter adapter;
-    DecoderAndSanitizer_UniswapV3 decoder;
+    AutoRebalancingVaultDecoderAndSanitizer decoder;
     address vault;
     address router;
     address[] tokens;
@@ -27,7 +27,7 @@ contract UniswapV3SwapAdapterTest is Test {
         feeTiers[1] = 3000;
         
         adapter = new UniswapV3SwapAdapter(vault, router, 300); // 3% max deviation
-        decoder = new DecoderAndSanitizer_UniswapV3(address(adapter), tokens, feeTiers, 300);
+        decoder = new AutoRebalancingVaultDecoderAndSanitizer(vault, address(0x789)); // Mock NFPM address
     }
 
     function testConstructor() public {

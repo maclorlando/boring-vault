@@ -3,11 +3,11 @@ pragma solidity ^0.8.21;
 
 import "forge-std/Test.sol";
 import "../../src/custom/contracts/adapters/AaveBaseAdapter.sol";
-import "../../src/custom/contracts/decoders/DecoderAndSanitizer_Aave.sol";
+import "../../src/custom/contracts/decoders/AutoRebalancingVaultDecoderAndSanitizer.sol";
 
 contract AaveBaseAdapterTest is Test {
     AaveBaseAdapter adapter;
-    DecoderAndSanitizer_Aave decoder;
+    AutoRebalancingVaultDecoderAndSanitizer decoder;
     address vault;
     address provider;
     address[] assets;
@@ -21,7 +21,7 @@ contract AaveBaseAdapterTest is Test {
         assets[1] = address(0x2); // WETH
         
         adapter = new AaveBaseAdapter(vault, provider, assets);
-        decoder = new DecoderAndSanitizer_Aave(address(adapter), vault, assets);
+        decoder = new AutoRebalancingVaultDecoderAndSanitizer(vault, address(0x789)); // Mock NFPM address
     }
 
     function testConstructor() public {
